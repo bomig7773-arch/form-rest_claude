@@ -1,0 +1,66 @@
+/* ===== variables.css : Figma Variables → CSS 변수 =====
+   Desktop 값이 기본, Tablet/Mobile 은 아래 미디어쿼리에서 값만 덮어씁니다(Figma Modes 와 동일).
+   색상/폰트/간격을 바꾸고 싶다면 이 파일만 수정하세요. */
+:root{
+  /* --- 색상 (Desktop) --- */
+  --accent-red:#e84c4c; --bg-base:#fff; --bg-subtle:#fff7ea; --bg-subtle-2:#d5ad95;
+  --bg-gray:#ececec;
+  --border-default:#ebebeb; --border-default-2:#989898;
+  --primary-brown:#7c2712; --primary-hover:#683407;
+  --text-primary:#2c2c2c; --text-secondary-1:#535353; --text-secondary-2:#49362b;
+
+  /* --- 레이아웃 --- */
+  --screen-width:120rem; --container-width:80rem; --margin-side:7.5rem;
+  --container-height-visual:47.5rem;
+  --gap-xs:.25rem; --gap-sm:.5rem; --gap-md:1rem; --gap-lg:1.5rem;
+  --gap-xl:2rem; --gap-2xl:3rem; --gap-3xl:4rem; --gap-4xl:5rem;
+
+  /* --- 라운드 --- */
+  --radius-xs:.25rem; --radius-md:.5rem; --radius-lg:.75rem; --radius-xl:1rem;
+  --radius-2xl:1.5rem; --radius-full:62.4375rem;
+
+  /* --- 폰트 크기 --- */
+  --font-caption:.75rem; --font-body-sm:.875rem; --font-body-md:1rem; --font-button:1rem;
+  --font-body-xl:1.125rem; --font-body-lg:1.25rem; --font-h4:1.5rem; --font-h3:1.75rem;
+  --font-h2:2.25rem; --font-logo:2.25rem; --font-h1:3rem; --font-display:4rem;
+
+  /* --- 아이콘 / 컴포넌트 크기 --- */
+  --icon-sm:1rem; --icon-md:1.25rem; --icon-lg:1.5rem; --icon-xl:2rem;
+  --touch:2.75rem; --tab-btn:15.625rem;
+  --img-lg:40.625rem; --img-xl:59.375rem; --img-xl-height:42.5rem;
+  --scroll-card:8rem;               /* 가로 스크롤 썸네일 너비 */
+
+  /* --- 폰트 패밀리 --- */
+  --font-inter:'Inter',sans-serif;
+  --font-sans:'Noto Sans KR',sans-serif;
+  --font-serif:'Noto Serif','Noto Serif KR',serif;
+}
+/* ===== Tablet (768px 기준) ===== */
+@media (max-width:1024px){
+  :root{
+    --primary-brown:#755e3d;
+    --screen-width:48rem; --container-width:44rem; --margin-side:5rem;
+    --container-height-visual:26.125rem;
+    --gap-lg:1.25rem; --gap-xl:1.5rem; --gap-2xl:2rem; --gap-3xl:3rem; --gap-4xl:4rem;
+    --radius-xl:.875rem; --radius-2xl:1.25rem;
+    --font-body-xl:1rem; --font-body-lg:1.125rem; --font-h4:1.375rem; --font-h3:1.5rem;
+    --font-h2:2rem; --font-logo:1.875rem; --font-h1:1.875rem; --font-display:2.5rem;
+    --icon-xl:1.75rem; --tab-btn:12.5rem; --img-lg:37.5rem; --img-xl:53.125rem; --img-xl-height:36.25rem;
+    --scroll-card:6.875rem;
+  }
+}
+/* ===== Mobile (390px 기준) ===== */
+@media (max-width:600px){
+  :root{
+    --screen-width:24.375rem; --container-width:22.375rem; --margin-side:1rem; /* 좌우 여백은 실사용 기준 1rem */
+    --container-height-visual:13.25rem;
+    --gap-md:.75rem; --gap-lg:1rem; --gap-xl:1.25rem; --gap-2xl:1.75rem; --gap-3xl:1.875rem; --gap-4xl:2.5rem;
+    --radius-lg:.625rem; --radius-xl:.75rem; --radius-2xl:1rem;
+    --font-body-sm:.8125rem; --font-body-md:.9375rem; --font-body-lg:.875rem; --font-body-xl:.75rem;
+    --font-button:.875rem; --font-h4:1rem; --font-h3:1.375rem; --font-h2:1.5rem;
+    --font-logo:1rem; --font-h1:1.5rem; --font-display:1.875rem;
+    --icon-md:1.125rem; --icon-lg:1.25rem; --icon-xl:1.5rem; --touch:3rem;
+    --tab-btn:7.5rem; --img-lg:31.25rem; --img-xl:46.875rem; --img-xl-height:30rem;
+    --scroll-card:3.75rem;
+  }
+}
