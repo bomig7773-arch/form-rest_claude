@@ -1,101 +1,275 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FORM &amp; REST</title>
-<!-- 폰트 / Swiper CDN -->
-<link href="https://fonts.googleapis.com/css2?family=Inter&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
-<!-- CSS 로드 순서 중요: 변수 → 기본 → 스타일 → 반응형 -->
-<link rel="stylesheet" href="css/variables.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/responsive.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FORM &amp; REST</title>
+    <!-- 폰트 / Swiper CDN -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css"
+    />
+    <!-- CSS 로드 순서 중요: 변수 → 기본 → 스타일 → 반응형 -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <!-- ===== 1. 헤더 ===== -->
+    <header class="header">
+      <div class="container">
+        <a href="#" class="logo">FORM & REST</a>
+        <div class="header-icons">
+          <button aria-label="검색">
+            <img src="icons/search-icon.png" />
+          </button>
+          <button aria-label="장바구니">
+            <img src="icons/cart.svg" />
+          </button>
+          <button aria-label="마이페이지">
+            <img src="icons/coolicons_user-alt-round.svg" />
+          </button>
+          <button
+            class="menu-btn"
+            id="menuBtn"
+            aria-label="메뉴"
+            aria-expanded="false"
+          >
+            <img src="icons/menu.png" />
+          </button>
+        </div>
+        <!-- 메뉴 (모바일에서 햄버거로 열림) -->
+        <ul class="gnb" id="gnb">
+          <li><a href="#special">금주의 특가</a></li>
+          <li><a href="#best">Best Series</a></li>
+          <li><a href="#room">Shop the Room</a></li>
+        </ul>
+      </div>
+    </header>
 
-<!-- ===== 1. 헤더 ===== -->
-<header class="header">
-  <div class="container">
-    <a href="#" class="logo">FORM &amp; REST</a>
-    <div class="header-icons">
-      <button aria-label="검색">🔍</button><button aria-label="장바구니">👜</button><button aria-label="마이페이지">👤</button>
-      <button class="menu-btn" id="menuBtn" aria-label="메뉴" aria-expanded="false">☰</button>
-    </div>
-    <!-- 메뉴 (모바일에서 햄버거로 열림) -->
-    <ul class="gnb" id="gnb"><li><a href="#special">금주의 특가</a></li><li><a href="#best">Best Series</a></li><li><a href="#room">Shop the Room</a></li></ul>
-  </div>
-</header>
+    <main>
+      <!-- ===== 2. 메인 배너 (Swiper) ===== -->
+      <section class="hero swiper" id="heroSwiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <!-- <img class="bg" src="images/hero1.jpg" alt="" />
+            <h2>일상에 머무는<br />좋은 가구</h2>
+            <p>
+              자연스러운 소재와 오래가는 디자인으로 나만의 공간을 완성하세요.
+            </p>
+            <a class="btn" href="#">컬렉션 살펴보기</a> -->
+            <img src="images/vlsual_1.png" alt="" />
+          </div>
+          <div class="swiper-slide">
+            <!-- <img class="bg" src="images/hero2.jpg" alt="" />
+            <h2 style="font-family: var(--font-serif)">Happy Holidays</h2>
+            <p>FORM&REST의 Christmas Collection</p>
+            <a class="btn" href="#">컬렉션 살펴보기</a> -->
+            <img src="images/vlsual_2.png" alt="" />
+          </div>
+          <div class="swiper-slide">
+            <!-- <img class="bg" src="images/hero3.jpg" alt="" />
+            <h2>Office Collection</h2>
+            <p>FORM&REST와 함께하는 오피스의 새로운 방향성</p>
+            <a class="btn" href="#">컬렉션 살펴보기</a> -->
+            <img src="images/vlsual_3.png" alt="" />
+          </div>
+        </div>
+        <div class="hero-bar">
+          <span>01</span>
+          <div class="swiper-pagination"></div>
+          <span>03</span
+          ><button id="heroToggle" aria-label="일시정지">⏸</button>
+        </div>
+      </section>
 
-<main>
-<!-- ===== 2. 메인 배너 (Swiper) ===== -->
-<section class="hero swiper" id="heroSwiper">
-  <div class="swiper-wrapper">
-    <div class="swiper-slide"><img class="bg" src="images/hero1.jpg" alt=""><h2>일상에 머무는<br>좋은 가구</h2><p>자연스러운 소재와 오래가는 디자인으로 나만의 공간을 완성하세요.</p><a class="btn" href="#">컬렉션 살펴보기</a></div>
-    <div class="swiper-slide"><img class="bg" src="images/hero2.jpg" alt=""><h2 style="font-family:var(--font-serif)">Happy Holidays</h2><p>FORM &amp; REST의 Christmas Collection</p><a class="btn" href="#">컬렉션 살펴보기</a></div>
-    <div class="swiper-slide"><img class="bg" src="images/hero3.jpg" alt=""><h2>Office Collection</h2><p>도닷 과 함께하는 오피스의 새로운 방향성</p><a class="btn" href="#">컬렉션 살펴보기</a></div>
-  </div>
-  <div class="hero-bar"><span>01</span><div class="swiper-pagination"></div><span>03</span><button id="heroToggle" aria-label="일시정지">⏸</button></div>
-</section>
+      <!-- ===== 3. 카테고리 ===== -->
+      <nav class="category container"><ul id="catList"></ul></nav>
 
-<!-- ===== 3. 카테고리 ===== -->
-<nav class="category container"><ul id="catList"></ul></nav>
+      <!-- ===== 4. 금주의 특가 (상품카드) ===== -->
+      <section class="sec container specials" id="special">
+        <h2 class="sec-title center">금주의 특가</h2>
+        <div class="tags" id="tags"></div>
+        <div class="swiper prod-swiper" id="specialSwiper">
+          <div class="swiper-wrapper" id="specialList"></div>
+          <div class="swiper-scrollbar"></div>
+        </div>
+      </section>
 
-<!-- ===== 4. 금주의 특가 (상품카드) ===== -->
-<section class="sec container specials" id="special">
-  <h2 class="sec-title center">금주의 특가</h2>
-  <div class="tags" id="tags"></div>
-  <div class="swiper prod-swiper" id="specialSwiper"><div class="swiper-wrapper" id="specialList"></div><div class="swiper-scrollbar"></div></div>
-</section>
+      <!-- ===== 5. 연말의 온기 (회색 배경 슬라이더) ===== -->
+      <section class="sec sec-gray">
+        <div class="container">
+          <h2 class="sec-title">식탁 위 담는 연말의 온기</h2>
+          <div class="swiper prod-swiper" id="warmSwiper">
+            <div class="swiper-wrapper" id="warmList"></div>
+            <div class="swiper-scrollbar"></div>
+          </div>
+        </div>
+      </section>
 
-<!-- ===== 5. 연말의 온기 (회색 배경 슬라이더) ===== -->
-<section class="sec sec-gray"><div class="container">
-  <h2 class="sec-title">식탁 위 담는 연말의 온기</h2>
-  <div class="swiper prod-swiper" id="warmSwiper"><div class="swiper-wrapper" id="warmList"></div><div class="swiper-scrollbar"></div></div>
-</div></section>
+      <!-- ===== 6. 브랜드 스토리 ===== -->
+      <section class="story">
+        <div class="container">
+          <div>
+            <h2>공간을 넘어,<br />삶을 생각합니다.</h2>
+            <p>
+              매일 사용하는 가구일수록 본질에 충실하게.<br />편안한 비례와
+              정직한 소재, 오래 곁에 둘 수 있는 디자인을 고민합니다.
+            </p>
+            <a class="btn" href="#">브랜드 이야기 보기</a>
+          </div>
+          <img src="images/story.jpg" alt="가구를 제작하는 장인" />
+        </div>
+      </section>
 
-<!-- ===== 6. 브랜드 스토리 ===== -->
-<section class="story"><div class="container">
-  <div><h2>공간을 넘어,<br>삶을 생각합니다.</h2>
-  <p>매일 사용하는 가구일수록 본질에 충실하게.<br>편안한 비례와 정직한 소재, 오래 곁에 둘 수 있는 디자인을 고민합니다.</p>
-  <a class="btn" href="#">브랜드 이야기 보기</a></div>
-  <img src="images/story.jpg" alt="가구를 제작하는 장인">
-</div></section>
+      <!-- ===== 7. 베스트 시리즈 ===== -->
+      <section class="sec best container" id="best">
+        <div class="head">
+          <img class="big" src="images/best-main.jpg" alt="" />
+          <div>
+            <h2>FORM &amp; REST<br />Best Series</h2>
+            <a class="btn btn-line" href="#">자세히보기</a>
+          </div>
+        </div>
+        <div class="swiper thumbs" id="bestSwiper">
+          <div class="swiper-wrapper" id="bestList"></div>
+        </div>
+      </section>
 
-<!-- ===== 7. 베스트 시리즈 ===== -->
-<section class="sec best container" id="best">
-  <div class="head"><img class="big" src="images/best-main.jpg" alt="">
-    <div><h2>FORM &amp; REST<br>Best Series</h2><a class="btn btn-line" href="#">자세히보기</a></div></div>
-  <div class="swiper thumbs" id="bestSwiper"><div class="swiper-wrapper" id="bestList"></div></div>
-</section>
+      <!-- ===== 8. 크리스마스 홈파티 ===== -->
+      <section class="sec sec-gray">
+        <div class="container">
+          <h2 class="sec-title center">크리스마스 홈파티</h2>
+          <div class="swiper prod-swiper" id="partySwiper">
+            <div class="swiper-wrapper" id="partyList"></div>
+            <div class="swiper-scrollbar"></div>
+          </div>
+        </div>
+      </section>
 
-<!-- ===== 8. 크리스마스 홈파티 ===== -->
-<section class="sec sec-gray"><div class="container">
-  <h2 class="sec-title center">크리스마스 홈파티</h2>
-  <div class="swiper prod-swiper" id="partySwiper"><div class="swiper-wrapper" id="partyList"></div><div class="swiper-scrollbar"></div></div>
-</div></section>
+      <!-- ===== 9. SHOP THE ROOM ===== -->
+      <section class="sec room" id="room">
+        <div class="container">
+          <h2 class="sec-title center" style="font-size: var(--font-h2)">
+            SHOP THE ROOM
+          </h2>
+          <div class="room-tabs" id="roomTabs">
+            <button>Living Room</button
+            ><button class="active">Dining Room</button
+            ><button>Bed Room</button>
+          </div>
+          <img
+            class="room-img"
+            id="roomImg"
+            src="images/room-dining.jpg"
+            alt=""
+          />
+        </div>
+      </section>
+    </main>
 
-<!-- ===== 9. SHOP THE ROOM ===== -->
-<section class="sec room" id="room"><div class="container">
-  <h2 class="sec-title center" style="font-size:var(--font-h2)">SHOP THE ROOM</h2>
-  <div class="room-tabs" id="roomTabs"><button>Living Room</button><button class="active">Dining Room</button><button>Bed Room</button></div>
-  <img class="room-img" id="roomImg" src="images/room-dining.jpg" alt="">
-</div></section>
-</main>
+    <!-- ===== 10. 푸터 ===== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="top">
+          <div>
+            <a href="#" class="logo" style="font-size: var(--font-h4)"
+              >FORM &amp; REST</a
+            >
+            <p>일상에 머무는 좋은 가구</p>
+          </div>
+          <div>
+            <h4>고객센터</h4>
+            <ul>
+              <li>고객센터 연락처</li>
+              <li>상담 가능 시간 안내</li>
+              <li>1:1 문의·자주 묻는 질문</li>
+            </ul>
+          </div>
+          <div>
+            <h4>브랜드 안내</h4>
+            <ul>
+              <li>브랜드 스토리</li>
+              <li>쇼룸 안내</li>
+              <li>배송 및 교환 안내</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Follow us</h4>
+            <ul>
+              <li>Instagram</li>
+              <li>YouTube</li>
+            </ul>
+          </div>
+        </div>
+        <div class="bottom">
+          <p>
+            상호 · 대표자 · 사업자등록번호 · 통신판매업 신고번호 · 사업장
+            주소<br />FORM &amp; REST All rights reserved.
+          </p>
+          <p>이용약관 &nbsp; 개인정보처리방침</p>
+        </div>
+      </div>
+    </footer>
 
-<!-- ===== 10. 푸터 ===== -->
-<footer class="footer"><div class="container">
-  <div class="top">
-    <div><a href="#" class="logo" style="font-size:var(--font-h4)">FORM &amp; REST</a><p>일상에 머무는 좋은 가구</p></div>
-    <div><h4>고객센터</h4><ul><li>고객센터 연락처</li><li>상담 가능 시간 안내</li><li>1:1 문의·자주 묻는 질문</li></ul></div>
-    <div><h4>브랜드 안내</h4><ul><li>브랜드 스토리</li><li>쇼룸 안내</li><li>배송 및 교환 안내</li></ul></div>
-    <div><h4>Follow us</h4><ul><li>Instagram</li><li>YouTube</li></ul></div>
-  </div>
-  <div class="bottom"><p>상호 · 대표자 · 사업자등록번호 · 통신판매업 신고번호 · 사업장 주소<br>FORM &amp; REST All rights reserved.</p><p>이용약관 &nbsp; 개인정보처리방침</p></div>
-</div></footer>
-
-<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
-<script src="js/main.js"></script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <!-- Code injected by live-server -->
+    <script>
+      // <![CDATA[  <-- For SVG support
+      if ("WebSocket" in window) {
+        (function () {
+          function refreshCSS() {
+            var sheets = [].slice.call(document.getElementsByTagName("link"));
+            var head = document.getElementsByTagName("head")[0];
+            for (var i = 0; i < sheets.length; ++i) {
+              var elem = sheets[i];
+              var parent = elem.parentElement || head;
+              parent.removeChild(elem);
+              var rel = elem.rel;
+              if (
+                (elem.href && typeof rel != "string") ||
+                rel.length == 0 ||
+                rel.toLowerCase() == "stylesheet"
+              ) {
+                var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, "");
+                elem.href =
+                  url +
+                  (url.indexOf("?") >= 0 ? "&" : "?") +
+                  "_cacheOverride=" +
+                  new Date().valueOf();
+              }
+              parent.appendChild(elem);
+            }
+          }
+          var protocol =
+            window.location.protocol === "http:" ? "ws://" : "wss://";
+          var address =
+            protocol + window.location.host + window.location.pathname + "/ws";
+          var socket = new WebSocket(address);
+          socket.onmessage = function (msg) {
+            if (msg.data == "reload") window.location.reload();
+            else if (msg.data == "refreshcss") refreshCSS();
+          };
+          if (
+            sessionStorage &&
+            !sessionStorage.getItem("IsThisFirstTime_Log_From_LiveServer")
+          ) {
+            console.log("Live reload enabled.");
+            sessionStorage.setItem("IsThisFirstTime_Log_From_LiveServer", true);
+          }
+        })();
+      } else {
+        console.error(
+          "Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.",
+        );
+      }
+      // ]]>
+    </script>
+  </body>
 </html>

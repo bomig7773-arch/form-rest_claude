@@ -1,29 +1,79 @@
 /* ===== responsive.css : 태블릿/모바일 레이아웃 변경 (값 자체는 variables.css) ===== */
 /* 태블릿 */
-@media (max-width:1024px){
-  .container{width:min(var(--container-width),100% - var(--margin-side)*2)}
+@media (max-width: 1024px) {
+  .container {
+    width: min(var(--container-width), 100% - var(--margin-side) * 2);
+  }
   /* 상품 슬라이더 비활성 → 3열 그리드 (JS 에서 enabled:false) */
-  .specials .swiper-wrapper{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap-xl) var(--gap-md);transform:none!important}
-  .specials .swiper-slide{width:auto!important}
-  .specials .swiper-scrollbar{display:none}
-  .story .container{padding:var(--gap-3xl) 0}
+  .specials .swiper-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap-xl) var(--gap-md);
+    transform: none !important;
+  }
+  .specials .swiper-slide {
+    width: auto !important;
+  }
+  .specials .swiper-scrollbar {
+    display: none;
+  }
+  .story .container {
+    padding: var(--gap-3xl) 0;
+  }
 }
 /* 모바일 */
-@media (max-width:600px){
-  .header .container{height:3rem}
-  .menu-btn{display:block}
-  .hero h2{font-size:var(--font-h3)}
-  .category ul{overflow-x:auto;gap:var(--gap-lg);justify-content:flex-start}
-  .category li{flex:0 0 4rem}
-  .category img{width:3.5rem;height:3.5rem}
-  .tags{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}
-  .tags button{white-space:nowrap}
-  .specials .swiper-wrapper{grid-template-columns:repeat(2,1fr)} /* 모바일 2열 */
-  .sec{padding:var(--gap-3xl) 0}
+@media (max-width: 600px) {
+  .header .container {
+    height: 3rem;
+  }
+  .menu-btn {
+    display: block;
+  }
+  .hero h2 {
+    font-size: var(--font-h3);
+  }
+  .category ul {
+    overflow-x: auto;
+    gap: var(--gap-lg);
+    justify-content: flex-start;
+  }
+  .category li {
+    flex: 0 0 4rem;
+  }
+  .category img {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  .tags {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding-bottom: 18px;
+  }
+  .tags button {
+    white-space: nowrap;
+  }
+  .specials .swiper-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+  } /* 모바일 2열 */
+  .sec {
+    padding: var(--gap-3xl) 0;
+  }
   /* 스토리/베스트: 세로 배치 */
-  .story .container,.best .head{grid-template-columns:1fr}
-  .story img{order:2}
-  .room-tabs{font-size:var(--font-body-md)}
-  .footer .top{flex-direction:column}
-  .footer .bottom{flex-direction:column}
+  .story .container,
+  .best .head {
+    grid-template-columns: 1fr;
+  }
+  .story img {
+    order: 2;
+  }
+  .room-tabs {
+    font-size: var(--font-body-md);
+  }
+  .footer .top {
+    flex-direction: column;
+  }
+  .footer .bottom {
+    flex-direction: column;
+  }
 }
